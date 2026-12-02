@@ -1,6 +1,6 @@
 export const data = {
-  senderName: "Manu",
-  receiverName: "Riya",
+  senderName: "Prashant",
+  receiverName: "Sakshi",
 
   cityA: "Delhi",
   cityB: "London",
