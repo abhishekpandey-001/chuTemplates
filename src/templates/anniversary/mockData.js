@@ -1,6 +1,6 @@
 export const data = {
-  senderName: "Manu",
-  receiverName: "Riya",
+  senderName: "Rohit",
+  receiverName: "Sneha",
   years: "3",
 
   memories: [
