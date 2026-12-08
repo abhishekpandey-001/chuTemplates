@@ -7,6 +7,7 @@ import ProgressBar from "../shared/components/ProgressBar";
 import Field from "../shared/components/Field";
 import PhotoUploader from "../shared/components/PhotoUploader";
 import { getTemplate } from "../templates";
+import EmojiPicker from "../shared/components/EmojiPicker";
 
 function initialForm(template) {
   const form = {};
@@ -15,7 +16,7 @@ function initialForm(template) {
       if (f.type === "photos") form[f.key] = [];
       else if (f.type === "list") form[f.key] = Array(f.count).fill("");
       else form[f.key] = "";
-    })
+    }),
   );
   return form;
 }
@@ -34,7 +35,7 @@ function buildPreview(template, form) {
       } else if (v.trim()) {
         out[f.key] = v;
       }
-    })
+    }),
   );
   return out;
 }
@@ -65,9 +66,7 @@ function CreateForm({ template }) {
   const setPhotos = (key) => (updater) =>
     setForm((f) => ({ ...f, [key]: updater(f[key]) }));
 
-  const canNext = step.fields.every(
-    (f) => !f.required || form[f.key].trim()
-  );
+  const canNext = step.fields.every((f) => !f.required || form[f.key].trim());
 
   if (finished) {
     return (
@@ -94,6 +93,18 @@ function CreateForm({ template }) {
           key={f.key}
           photos={form[f.key]}
           setPhotos={setPhotos(f.key)}
+          label={f.label}
+          max={f.max}
+        />
+      );
+    if (f.type === "emoji")
+      return (
+        <EmojiPicker
+          key={f.key}
+          label={f.label}
+          options={f.options}
+          value={form[f.key]}
+          onChange={set(f.key)}
         />
       );
     if (f.type === "list")
@@ -179,7 +190,9 @@ function CreateForm({ template }) {
 
         {/* right: live preview */}
         <div className="w-full lg:sticky lg:top-6 lg:w-1/2 lg:self-start">
-          <p className="mb-2 text-sm font-semibold text-pink-600">Live preview</p>
+          <p className="mb-2 text-sm font-semibold text-pink-600">
+            Live preview
+          </p>
           <div className="h-[70vh] overflow-y-auto rounded-3xl shadow-xl lg:h-[calc(100vh-5rem)]">
             <SceneFlow
               key={stepIndex}
